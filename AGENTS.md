@@ -41,6 +41,7 @@
 
 ```text
 akiya/
+├── .github/workflows/deploy.yml # GitHub Pages へのビルド・自動デプロイ設定
 ├── AGENTS.md             # 構成と開発時の基本情報
 ├── package.json          # 依存関係と npm scripts
 ├── package-lock.json     # npm のロックファイル（lockfileVersion: 3）
