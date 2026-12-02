@@ -1,18 +1,30 @@
 # akiya2yamanashi
 
-## React + Vite
+山梨県内の法人向け賃貸物件を、地図と一覧から探せるデモです。検索、物件詳細、お問い合わせの模擬送信を試せます。
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+物件名、価格、地図上の位置はデモ用のサンプルです。
+物件詳細には、全物件共通の参考写真4枚と、間取りタイプ別の参考図を表示します。
+物件詳細の「現在の入居状況」で、入居中の外国人の人数と住まいで主に使われている言語を確認できます。人数と言語はデモ用です。
+右上のマイページアイコンから、デモ用の企業名・担当者と、勤務地の住所を確認できます。
+全6件の物件詳細の「通勤手段」から、山梨中央銀行 本店を勤務地としたサンプルの公共交通ルートと所要時間を確認できます。徒歩・バス・電車を区別して地図に表示します。
 
-Currently, two official plugins are available:
+## 起動
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Node.js のバージョンを `.node-version` に合わせ、プロジェクトルートで次を実行します。
 
-### React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+サンプル物件は `src/data/properties.js` で編集できます。勤務地周辺の検索は、選んだ市町村の基準点から直線距離で約20km以内を対象にします。
 
-### Expanding the Oxlint configuration
+## 配布
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm run build
+```
+
+`dist/index.html` の1ファイルを渡してください。React、CSS、アイコン、サンプル物件、参考写真は HTML に埋め込まれます。受け取った方は、ファイルを保存してブラウザーで開きます。
+
+背景地図は [国土地理院の地理院タイル（淡色地図・全国最新写真）](https://maps.gsi.go.jp/development/ichiran.html) を読み込むため、インターネット接続が必要です。お問い合わせは画面内での模擬送信です。
